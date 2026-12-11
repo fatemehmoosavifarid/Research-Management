@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افزودن مقاله جدید</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- سربرگ -->
+    <header class="header">
+        <h1>سامانه مطالعه مقالات</h1>
+        <p>افزودن مقاله علمی جدید</p>
+    </header>
+
+    <!-- منوی ناوبری -->
+    <nav class="navbar">
+        <a href="../index.html">صفحه اصلی</a>
+        <a href="researcher-dashboard.html">داشبورد</a>
+        <a href="add-article.html" class="active">افزودن مقاله</a>
+        <a href="search.html">جست‌وجوی مقالات</a>
+        <a href="shared-articles.html">مقالات اشتراکی</a>
+    </nav>
+
+    <!-- فرم افزودن مقاله -->
+    <main class="main-content">
+
+        <section class="register-form article-form">
+
+            <h2>اطلاعات مقاله</h2>
+
+            
+<form id="articleForm">
+
+    <label for="title">عنوان مقاله</label>
+    <input type="text" id="title"
+        placeholder="عنوان مقاله را وارد کنید" required>
+
+    <label for="authors">نویسندگان</label>
+    <input type="text" id="authors"
+        placeholder="نام نویسندگان را وارد کنید" required>
+
+    <label for="year">سال انتشار</label>
+    <input type="number" id="year"
+        placeholder="مثلاً 2025"
+        min="1900" max="2026" required>
+
+    <label for="doi">شناسه DOI</label>
+    <input type="text" id="doi"
+        placeholder="مثلاً 10.1234/example">
+
+    <label for="category">دسته‌بندی مقاله</label>
+    <select id="category" required>
+        <option value="">انتخاب دسته‌بندی</option>
+        <option value="هوش مصنوعی">هوش مصنوعی</option>
+        <option value="پایگاه داده">پایگاه داده</option>
+        <option value="شبکه">شبکه</option>
+        <option value="پردازش تصویر">پردازش تصویر</option>
+        <option value="سایر">سایر</option>
+    </select>
+
+    <label for="link">لینک مقاله</label>
+    <input type="url" id="link"
+        placeholder="https://example.com">
+
+    <label for="file">فایل مقاله (PDF یا Word)</label>
+    <input type="file" id="file"
+        accept=".pdf,.doc,.docx">
+
+    <button type="submit">ثبت مقاله</button>
+
+    <p id="articleMessage"></p>
+
+</form>
+
+
+            <p id="message"></p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مطالعه مقالات</p>
+    </footer>
+    <script src="../js/add-article.js"></script>
+
+</body>
+</html>

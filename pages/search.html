@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جست‌وجوی مقالات</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- سربرگ -->
+    <header class="header">
+        <h1>سامانه مطالعه مقالات</h1>
+        <p>جست‌وجو و مدیریت مقالات علمی</p>
+    </header>
+
+    <!-- منوی ناوبری -->
+    
+<nav class="navbar">
+    <a href="../index.html">صفحه اصلی</a>
+    <a href="researcher-dashboard.html">داشبورد پژوهشگر</a>
+    <a href="add-article.html">افزودن مقاله</a>
+    <a href="search.html" class="active">جست‌وجوی مقالات</a>
+    <a href="shared-articles.html">مقالات اشتراک‌گذاری‌شده</a>
+    <a href="share.html">اشتراک‌گذاری مقاله</a>
+    <a href="login.html">ورود</a>
+</nav>
+
+
+    <main class="dashboard">
+
+        <h2>جست‌وجوی مقالات</h2>
+
+        <!-- بخش جست‌وجو و فیلتر -->
+        <section class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="عنوان مقاله را جست‌وجو کنید..."
+            >
+
+            <select id="categoryFilter">
+                <option value="">همه دسته‌بندی‌ها</option>
+                <option value="هوش مصنوعی">هوش مصنوعی</option>
+                <option value="پایگاه داده">پایگاه داده</option>
+                <option value="شبکه">شبکه</option>
+                <option value="پردازش تصویر">پردازش تصویر</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="">همه وضعیت‌ها</option>
+                <option value="در صف مطالعه">در صف مطالعه</option>
+                <option value="در حال مطالعه">در حال مطالعه</option>
+                <option value="تمام‌شده">تمام‌شده</option>
+            </select>
+
+            <button type="button" onclick="searchArticles()">
+                جست‌وجو
+            </button>
+
+        </section>
+
+        <!-- فهرست مقالات -->
+        <section class="recent-articles">
+
+            <h2>فهرست مقالات</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>عنوان مقاله</th>
+                        <th>دسته‌بندی</th>
+                        <th>وضعیت مطالعه</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody id="articleList">
+    <!-- مقاله‌های ذخیره‌شده اینجا نمایش داده می‌شوند -->
+</tbody>
+            </table>
+
+            <p id="searchMessage"></p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مطالعه مقالات</p>
+    </footer>
+
+    <script src="../js/search.js"></script>
+
+</body>
+</html>

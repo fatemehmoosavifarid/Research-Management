@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h2>پنل مدیریت سامانه</h2>
+
+        <nav class="navbar">
+            <a href="../index.html">صفحه اصلی</a>
+            <a href="researcher-dashboard.html">پنل پژوهشگر</a>
+           <a href="admin-dashboard.html" class="active">پنل مدیریت</a>
+            <a href="users.html">مدیریت کاربران</a>
+           <a href="#" onclick="logoutUser(); return false;">خروج</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <h1>خوش آمدید، مدیر سیستم</h1>
+        <p>در این بخش می‌توانید وضعیت کلی سامانه را بررسی کنید.</p>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>تعداد کاربران</h3>
+                <p>120</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>تعداد مقالات</h3>
+                <p>350</p>
+            </div>
+
+          <div class="stat-card">
+    <h3>مقالات اشتراک‌گذاری‌شده</h3>
+    <p id="totalShares">0</p>
+</div>
+            <div class="stat-card">
+                <h3>کاربران فعال</h3>
+                <p>110</p>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+            <h2>وضعیت مطالعه مقالات</h2>
+
+            <p>در صف مطالعه: 90 مقاله</p>
+            <p>در حال مطالعه: 140 مقاله</p>
+            <p>تمام‌شده: 120 مقاله</p>
+        </section>
+
+        <section class="content-card">
+            <h2>آمار مقالات بر اساس دسته‌بندی</h2>
+
+            <p>هوش مصنوعی: 100 مقاله</p>
+            <p>مهندسی نرم‌افزار: 80 مقاله</p>
+            <p>شبکه: 70 مقاله</p>
+            <p>پایگاه داده: 100 مقاله</p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مدیریت و مطالعه مقالات</p>
+    </footer>
+<script src="../js/admin.js"></script>
+<script src="../js/logout.js"></script>
+</body>
+</html>

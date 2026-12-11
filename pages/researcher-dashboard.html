@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد پژوهشگر</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- سربرگ -->
+    <header class="header">
+        <h1>سامانه مطالعه مقالات</h1>
+        <p>داشبورد پژوهشگر</p>
+    </header>
+
+    <!-- منوی ناوبری -->
+    <nav class="navbar">
+        <a href="../index.html">صفحه اصلی</a>
+        <a href="researcher-dashboard.html" class="active">داشبورد</a>
+        <a href="add-article.html">افزودن مقاله</a>
+        <a href="search.html">جست‌وجوی مقالات</a>
+        <a href="shared-articles.html">مقالات اشتراک‌گذاری‌شده</a>
+        <a href="share.html">اشتراک‌گذاری مقاله</a>
+        <a href="#" onclick="logoutUser(); return false;">خروج</a>
+       
+    </nav>
+
+    <main class="dashboard">
+
+        <h2>خوش آمدید، پژوهشگر!</h2>
+        <p>در این قسمت می‌توانید فعالیت‌های مطالعاتی خود را مدیریت کنید.</p>
+
+        <!-- آمار مقالات -->
+        <section class="statistics">
+
+    <div class="stat-card">
+        <h3 id="totalArticles">۰</h3>
+        <p>کل مقالات من</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="waitingArticles">۰</h3>
+        <p>در صف مطالعه</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="readingArticles">۰</h3>
+        <p>در حال مطالعه</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="finishedArticles">۰</h3>
+        <p>تمام‌شده</p>
+    </div>
+    <div class="stat-card">
+    <h3 id="sharedArticles">۰</h3>
+    <p>مقالات اشتراک‌گذاری‌شده</p>
+</div>
+<div class="stat-card">
+    <h3 id="receivedArticles">۰</h3>
+    <p>مقالات دریافت‌شده</p>
+</div>
+
+</section>
+
+        <!-- دسترسی سریع -->
+        <section class="quick-access">
+
+            <h2>دسترسی سریع</h2>
+
+            <div class="dashboard-buttons">
+                <a href="add-article.html">افزودن مقاله جدید</a>
+                <a href="search.html">جست‌وجوی مقاله</a>
+                <a href="shared-articles.html">مشاهده مقالات اشتراکی</a>
+            </div>
+
+        </section>
+
+        <!-- آخرین مقالات -->
+        <section class="recent-articles">
+
+            <h2>آخرین مقالات من</h2>
+
+            <table>
+                <thead>
+    <tr>
+        <th>عنوان مقاله</th>
+        <th>سال انتشار</th>
+        <th>وضعیت مطالعه</th>
+        <th>عملیات</th>
+    </tr>
+</thead>
+<tbody id="recentArticles">
+    <!-- مقاله‌های ثبت‌شده اینجا نمایش داده می‌شوند -->
+</tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مطالعه مقالات</p>
+    </footer>
+<script src="../js/logout.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

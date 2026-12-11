@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اشتراک‌گذاری مقاله</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>سامانه مطالعه مقالات</h1>
+        <p>اشتراک‌گذاری مقاله با دیگران</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="../index.html">صفحه اصلی</a>
+        <a href="researcher-dashboard.html">داشبورد</a>
+        <a href="add-article.html">افزودن مقاله</a>
+        <a href="search.html">جست‌وجوی مقالات</a>
+        <a href="shared-articles.html">مقالات اشتراکی</a>
+        <a href="share.html" class="active">اشتراک‌گذاری</a>
+        <a href="#" onclick="logoutUser(); return false;">خروج</a>
+    </nav>
+
+    <main class="main-content">
+
+        <section class="register-form share-form">
+
+            <h2>اشتراک‌گذاری مقاله</h2>
+
+            <form id="shareForm">
+
+                <label for="articleTitle">عنوان مقاله</label>
+                <input
+                    type="text"
+                    id="articleTitle"
+                    value="هوش مصنوعی در آموزش"
+                    required
+                >
+
+                <label for="recipientEmail">ایمیل گیرنده</label>
+                <input
+                    type="email"
+                    id="recipientEmail"
+                    placeholder="ایمیل استاد یا هم‌کلاسی"
+                    required
+                >
+
+                <p class="share-options-title">
+                    چه اطلاعاتی به اشتراک گذاشته شود؟
+                </p>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeSummary" checked>
+                    خلاصه مقاله
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeNotes">
+                    یادداشت‌های شخصی
+                </label>
+
+                <button type="submit">اشتراک‌گذاری</button>
+
+            </form>
+
+            <p id="shareMessage"></p>
+
+        </section>
+        <section class="recent-articles">
+
+    <h2>اشتراک‌گذاری‌های من</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>عنوان مقاله</th>
+                <th>ایمیل گیرنده</th>
+                <th>تاریخ اشتراک</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+
+        <tbody id="mySharesList">
+        </tbody>
+    </table>
+
+    <p id="mySharesMessage"></p>
+
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مطالعه مقالات</p>
+    </footer>
+
+    <script src="../js/sharing.js"></script>
+    <script src="../js/logout.js"></script>
+
+</body>
+</html>

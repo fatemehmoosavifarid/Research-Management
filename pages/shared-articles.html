@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقالات اشتراکی</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>سامانه مطالعه مقالات</h1>
+        <p>مقالات به اشتراک گذاشته‌شده با من</p>
+    </header>
+
+<nav class="navbar">
+    <a href="../index.html">صفحه اصلی</a>
+    <a href="researcher-dashboard.html">داشبورد پژوهشگر</a>
+    <a href="add-article.html">افزودن مقاله</a>
+    <a href="shared-articles.html" class="active">مقالات اشتراکی</a>
+    <a href="share.html">اشتراک‌گذاری مقاله</a>
+    <a href="login.html">ورود</a>
+</nav>
+<div class="search-box">
+    <label for="currentUserEmail">ایمیل کاربر دریافت‌کننده:</label>
+
+    <input
+        type="email"
+        id="currentUserEmail"
+        placeholder="ایمیل خود را وارد کنید"
+    >
+
+    <button type="button" onclick="displaySharedArticles()">
+        نمایش مقالات
+    </button>
+</div>
+
+
+    <main class="dashboard">
+
+        <h2>مقالات اشتراک‌گذاری‌شده</h2>
+
+        <section class="recent-articles">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>عنوان مقاله</th>
+                        <th>تاریخ اشتراک</th>
+                        <th>خلاصه</th>
+                        <th>یادداشت</th>
+                        <th>وضعیت مطالعه من</th>
+                    </tr>
+                </thead>
+
+                <tbody id="sharedArticleList">
+                </tbody>
+
+            </table>
+
+            <p id="emptyMessage"></p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مطالعه مقالات</p>
+    </footer>
+
+    <script src="../js/shared-articles.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات مقاله</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>سامانه مطالعه مقالات</h1>
+        <p>جزئیات و مدیریت مقاله</p>
+    </header>
+
+   
+<nav class="navbar">
+    <a href="../index.html">صفحه اصلی</a>
+    <a href="researcher-dashboard.html">داشبورد پژوهشگر</a>
+    <a href="add-article.html">افزودن مقاله</a>
+    <a href="search.html">جست‌وجوی مقالات</a>
+    <a href="shared-articles.html">مقالات اشتراک‌گذاری‌شده</a>
+    <a href="login.html">ورود</a>
+</nav>
+
+
+    <main class="dashboard">
+
+        <!-- اطلاعات مقاله -->
+        
+<section class="article-details">
+
+    <h2 id="detailTitle">عنوان مقاله</h2>
+
+    <p><strong>نویسندگان:</strong> <span id="detailAuthors"></span></p>
+    <p><strong>سال انتشار:</strong> <span id="detailYear"></span></p>
+    <p><strong>دسته‌بندی:</strong> <span id="detailCategory"></span></p>
+    <p><strong>DOI:</strong> <span id="detailDoi"></span></p>
+
+    <p>
+        <strong>لینک مقاله:</strong>
+        <a id="detailLink" href="#" target="_blank">
+            مشاهده مقاله
+        </a>
+    </p>
+
+</section>
+
+
+        <!-- وضعیت مطالعه -->
+        <section class="content-card">
+
+            <h2>وضعیت مطالعه</h2>
+
+            <label for="readingStatus">وضعیت مقاله:</label>
+
+            <select id="readingStatus">
+                <option>در صف مطالعه</option>
+                <option selected>در حال مطالعه</option>
+                <option>تمام‌شده</option>
+            </select>
+
+        </section>
+
+        <!-- خلاصه مقاله -->
+        <section class="content-card">
+
+            <h2>خلاصه مقاله</h2>
+
+            <textarea id="summary"
+                placeholder="خلاصه مقاله را اینجا بنویسید..."
+                rows="7"></textarea>
+
+            <button type="button" onclick="saveSummary()">
+                ذخیره خلاصه
+            </button>
+
+        </section>
+
+        <!-- یادداشت -->
+        <section class="content-card">
+
+            <h2>یادداشت‌های شخصی</h2>
+
+            <textarea id="notes"
+                placeholder="یادداشت‌های خود را اینجا بنویسید..."
+                rows="5"></textarea>
+
+            <button type="button" onclick="saveNotes()">
+                ذخیره یادداشت
+            </button>
+
+        </section>
+
+        <p id="resultMessage"></p>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مطالعه مقالات</p>
+    </footer>
+
+    <script src="../js/article-details.js"></script>
+
+</body>
+</html>

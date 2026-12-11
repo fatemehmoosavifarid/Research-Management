@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت کاربران</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h2>مدیریت کاربران سامانه</h2>
+
+        <nav class="navbar">
+            <a href="../index.html">صفحه اصلی</a>
+            <a href="admin-dashboard.html">پنل مدیریت</a>
+            <a href="users.html">مدیریت کاربران</a>
+          <a href="#" onclick="logoutUser(); return false;">خروج</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+
+        <h1>فهرست کاربران</h1>
+        <p>مدیر سیستم می‌تواند وضعیت کاربران را مشاهده کند.</p>
+        <div class="search-box">
+    <input
+        type="text"
+        id="userSearch"
+        placeholder="جست‌وجو بر اساس نام یا ایمیل..."
+        oninput="searchUsers()"
+    >
+</div>
+
+<p id="userMessage"></p>
+
+        <section class="content-card">
+
+            <table class="article-table">
+                <thead>
+                    <tr>
+                        <th>نام کاربر</th>
+                        <th>ایمیل</th>
+                        <th>نقش</th>
+                        <th>وضعیت</th>
+                    </tr>
+                </thead>
+
+<tbody id="userList">
+
+    <tr>
+        <td>علی رضایی</td>
+        <td>ali@example.com</td>
+        <td>پژوهشگر</td>
+        <td class="user-status">فعال</td>
+        <td>
+            <button type="button" onclick="toggleUser(this)">
+                مسدود کردن
+            </button>
+        </td>
+    </tr>
+
+    <tr>
+        <td>سارا احمدی</td>
+        <td>sara@example.com</td>
+        <td>پژوهشگر</td>
+        <td class="user-status">فعال</td>
+        <td>
+            <button type="button" onclick="toggleUser(this)">
+                مسدود کردن
+            </button>
+        </td>
+    </tr>
+
+    <tr>
+        <td>محمد کریمی</td>
+        <td>mohammad@example.com</td>
+        <td>پژوهشگر</td>
+        <td class="user-status">مسدود</td>
+        <td>
+            <button type="button" onclick="toggleUser(this)">
+                فعال کردن
+            </button>
+        </td>
+    </tr>
+
+    <tr>
+        <td>مدیر سیستم</td>
+        <td>admin@example.com</td>
+        <td>مدیر</td>
+        <td class="user-status">فعال</td>
+        <td>
+            <button type="button" disabled>
+                غیرقابل تغییر
+            </button>
+        </td>
+    </tr>
+
+</tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>سامانه مدیریت و مطالعه مقالات</p>
+    </footer>
+    <script src="../js/users.js"></script>
+    <script src="../js/logout.js"></script>
+
+</body>
+</html>
