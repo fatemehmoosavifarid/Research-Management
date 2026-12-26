@@ -1,8 +1,7 @@
 
-
 const articleForm = document.getElementById("articleForm");
 
-articleForm.addEventListener("submit", function(event) {
+articleForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const title = document.getElementById("title").value.trim();
@@ -42,32 +41,37 @@ articleForm.addEventListener("submit", function(event) {
         fileName = file.name;
     }
 
-    const article = {
-        id: Date.now(),
-        title: title,
-        authors: authors,
-        year: year,
-        doi: doi,
-        category: category,
-        link: link,
-        fileName: fileName,
-        status: "در صف مطالعه"
-    };
+    try {
+        const response = await fetch("/api/articles/create/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                title,
+                authors,
+                year,
+                doi,
+                category,
+                link,
+                fileName
+            })
+        });
 
-    let articles = JSON.parse(localStorage.getItem("articles")) || [];
+        const result = await response.json();
 
-    if (doi !== "" && articles.some(item => item.doi === doi)) {
-        message.textContent = "این DOI قبلاً ثبت شده است.";
+        if (!response.ok) {
+            message.textContent = result.error || "خطا در ثبت مقاله.";
+            message.style.color = "red";
+            return;
+        }
+
+        message.textContent = "مقاله با موفقیت ذخیره شد.";
+        message.style.color = "green";
+        articleForm.reset();
+
+    } catch (error) {
+        message.textContent = "ارتباط با سرور برقرار نشد.";
         message.style.color = "red";
-        return;
     }
-
-    articles.push(article);
-
-    localStorage.setItem("articles", JSON.stringify(articles));
-
-    message.textContent = "مقاله با موفقیت ذخیره شد.";
-    message.style.color = "green";
-
-    articleForm.reset();
 });

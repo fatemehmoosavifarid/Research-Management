@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "articleId": 101,
+        "ownerId": 1,
+        "recipientId": 2,
+        "permission": "summary"
+    }
+]

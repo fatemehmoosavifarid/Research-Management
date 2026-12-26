@@ -1,0 +1,44 @@
+[
+    {
+        "id": 101,
+        "ownerId": 1,
+        "title": "هوش مصنوعی در آموزش",
+        "authors": "علیرضا رضایی",
+        "year": 2025,
+        "doi": "10.1234/ai-education",
+        "category": "هوش مصنوعی",
+        "link": "",
+        "fileName": "",
+        "status": "در حال مطالعه",
+        "summary": "بررسی کاربرد هوش مصنوعیی ",
+        "notes": "این مقاله برای بررسی سامانه مناسب است."
+    },
+    {
+        "id": 102,
+        "ownerId": 2,
+        "title": "یادگیری ماشین در پزشکی",
+        "authors": "زهرا زهراییی",
+        "year": 2024,
+        "doi": "10.1234/ml-medicine",
+        "category": "پزشکی",
+        "link": "",
+        "fileName": "",
+        "status": "در حال مطالعه",
+        "summary": "کاربرد یادگیری ماشین در تشخیص پزشکی.",
+        "notes": ""
+    },
+    {
+        "id": 103,
+        "ownerId": 1,
+        "title": "مقاله تستی",
+        "authors": "فاطمه موسوی فرید",
+        "year": 2026,
+        "doi": "10.1234/test21",
+        "category": "سایر",
+        "link": "https://example.com",
+        "fileName": "فاز یک.docx",
+        "status": "در صف مطالعه",
+        "summary": "",
+        "notes": ""
+    }
+]

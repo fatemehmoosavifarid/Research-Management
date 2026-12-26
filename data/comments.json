@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "articleId": 101,
+        "authorId": 2,
+        "content": "????? ????? ???."
+    },
+    {
+        "id": 2,
+        "articleId": 999,
+        "authorId": 2,
+        "content": "??? ??????? ?????"
+    },
+    {
+        "id": 3,
+        "articleId": 101,
+        "authorId": 1,
+        "content": "good",
+        "authorName": "علیرضا رضایی",
+        "createdAt": "2026-12-25T17:41:05.387142"
+    },
+    {
+        "id": 4,
+        "articleId": 101,
+        "authorId": 1,
+        "content": "این مقاله برای بررسی سامانه مناسب است.",
+        "authorName": "علیرضا رضایی",
+        "createdAt": "2026-12-26T12:52:23.319339"
+    }
+]

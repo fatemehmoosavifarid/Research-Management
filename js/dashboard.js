@@ -1,114 +1,124 @@
 
-
-function displayArticles() {
+async function displayArticles() {
     const recentArticles = document.getElementById("recentArticles");
 
-    const articles = JSON.parse(localStorage.getItem("articles")) || [];
-    const shares = JSON.parse(localStorage.getItem("shares")) || [];
+    try {
+        const [articlesResponse, sharesResponse] = await Promise.all([
+            fetch("/api/articles/list/"),
+            fetch("/api/shares/list/")
+        ]);
 
-    // نمایش تعداد مقاله‌های ثبت‌شده
-    document.getElementById("totalArticles").textContent = articles.length;
+        if (!articlesResponse.ok || !sharesResponse.ok) {
+            throw new Error("خطا در دریافت اطلاعات");
+        }
 
-    document.getElementById("waitingArticles").textContent =
-        articles.filter(article => article.status === "در صف مطالعه").length;
+        const articlesData = await articlesResponse.json();
+        const sharesData = await sharesResponse.json();
 
-    document.getElementById("readingArticles").textContent =
-        articles.filter(article => article.status === "در حال مطالعه").length;
+        const articles = articlesData.articles || [];
+        const shares = sharesData.shares || [];
 
-    document.getElementById("finishedArticles").textContent =
-        articles.filter(article => article.status === "تمام‌شده").length;
+        document.getElementById("totalArticles").textContent = articles.length;
 
-    // تعداد مقالات اشتراک‌گذاری‌شده توسط پژوهشگر
-    document.getElementById("sharedArticles").textContent = shares.length;
+        document.getElementById("waitingArticles").textContent =
+            articles.filter(article => article.status === "در صف مطالعه").length;
 
-    // تعداد مقالات دریافت‌شده
-    const currentUser = "fatemehmoosavifarid@gmail.com".trim().toLowerCase();
+        document.getElementById("readingArticles").textContent =
+            articles.filter(article => article.status === "در حال مطالعه").length;
 
-    const receivedShares = shares.filter(share =>
-        (share.recipientEmail || "").trim().toLowerCase() === currentUser
-    );
+        document.getElementById("finishedArticles").textContent =
+            articles.filter(article => article.status === "تمام‌شده").length;
 
-    document.getElementById("receivedArticles").textContent =
-        receivedShares.length;
+        document.getElementById("sharedArticles").textContent =
+            shares.filter(share => share.ownerId === 1).length;
 
-    // نمایش فهرست مقاله‌ها
-    if (!recentArticles) return;
+        document.getElementById("receivedArticles").textContent =
+            shares.filter(share => share.recipientId === 1).length;
 
-    recentArticles.innerHTML = "";
+        if (!recentArticles) return;
 
-    if (articles.length === 0) {
-        recentArticles.innerHTML = `
-            <tr>
-                <td colspan="4">هنوز مقاله‌ای ثبت نشده است.</td>
-            </tr>
-        `;
-        return;
+        recentArticles.innerHTML = "";
+
+        if (articles.length === 0) {
+            recentArticles.innerHTML = `
+                <tr>
+                    <td colspan="4">هنوز مقاله‌ای ثبت نشده است.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        articles.slice().reverse().forEach(article => {
+            const row = document.createElement("tr");
+
+            [article.title, article.year, article.status].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "-";
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "ویرایش";
+            editButton.addEventListener("click", () => editArticle(article));
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "حذف";
+            deleteButton.addEventListener("click", () => deleteArticle(article.id));
+
+            actionCell.appendChild(editButton);
+            actionCell.appendChild(deleteButton);
+
+            row.appendChild(actionCell);
+            recentArticles.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error(error);
+        if (recentArticles) {
+            recentArticles.innerHTML = `
+                <tr>
+                    <td colspan="4">دریافت اطلاعات با خطا مواجه شد.</td>
+                </tr>
+            `;
+        }
     }
-
-    articles.slice().reverse().forEach(article => {
-        const row = document.createElement("tr");
-
-        [article.title, article.year, article.status].forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value || "-";
-            row.appendChild(cell);
-        });
-
-        const actionCell = document.createElement("td");
-
-        const editButton = document.createElement("button");
-        editButton.textContent = "ویرایش";
-        editButton.addEventListener("click", function() {
-            editArticle(article.id);
-        });
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "حذف";
-        deleteButton.addEventListener("click", function() {
-            deleteArticle(article.id);
-        });
-
-        actionCell.appendChild(editButton);
-        actionCell.appendChild(deleteButton);
-
-        row.appendChild(actionCell);
-        recentArticles.appendChild(row);
-    });
 }
 
 
-function deleteArticle(id) {
-    const confirmDelete = confirm("آیا از حذف این مقاله مطمئن هستید؟");
+async function deleteArticle(id) {
+    if (!confirm("آیا از حذف این مقاله مطمئن هستید؟")) return;
 
-    if (!confirmDelete) return;
+    try {
+        const response = await fetch(`/api/articles/${id}/delete/`, {
+            method: "DELETE"
+        });
 
-    let articles = JSON.parse(localStorage.getItem("articles")) || [];
+        const result = await response.json();
 
-    articles = articles.filter(article => article.id !== id);
+        if (!response.ok) {
+            alert(result.error || "حذف مقاله انجام نشد.");
+            return;
+        }
 
-    localStorage.setItem("articles", JSON.stringify(articles));
+        alert("مقاله با موفقیت حذف شد.");
+        displayArticles();
 
-    displayArticles();
+    } catch (error) {
+        alert("ارتباط با سرور برقرار نشد.");
+    }
 }
 
 
-function editArticle(id) {
-    let articles = JSON.parse(localStorage.getItem("articles")) || [];
-
-    const article = articles.find(item => item.id === id);
-
-    if (!article) return;
-
+async function editArticle(article) {
     const newTitle = prompt("عنوان جدید مقاله:", article.title);
-
     if (newTitle === null || newTitle.trim() === "") return;
 
     const newAuthors = prompt("نام نویسندگان:", article.authors);
-
     if (newAuthors === null || newAuthors.trim() === "") return;
 
     const newYear = prompt("سال انتشار:", article.year);
-
     if (newYear === null || newYear.trim() === "") return;
 
     const year = Number(newYear);
@@ -118,15 +128,32 @@ function editArticle(id) {
         return;
     }
 
-    article.title = newTitle.trim();
-    article.authors = newAuthors.trim();
-    article.year = year;
+    try {
+        const response = await fetch(`/api/articles/${article.id}/update/`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                title: newTitle.trim(),
+                authors: newAuthors.trim(),
+                year: year
+            })
+        });
 
-    localStorage.setItem("articles", JSON.stringify(articles));
+        const result = await response.json();
 
-    displayArticles();
+        if (!response.ok) {
+            alert(result.error || "ویرایش مقاله انجام نشد.");
+            return;
+        }
 
-    alert("مقاله با موفقیت ویرایش شد.");
+        alert("مقاله با موفقیت ویرایش شد.");
+        displayArticles();
+
+    } catch (error) {
+        alert("ارتباط با سرور برقرار نشد.");
+    }
 }
 
 

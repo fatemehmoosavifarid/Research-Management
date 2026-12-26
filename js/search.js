@@ -1,16 +1,13 @@
 
-
-// دریافت عناصر صفحه جست‌وجو
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const statusFilter = document.getElementById("statusFilter");
 const articleList = document.getElementById("articleList");
 const searchMessage = document.getElementById("searchMessage");
 
+let articles = [];
 
-// نمایش مقاله‌ها
 function displayArticles(filteredArticles) {
-
     articleList.innerHTML = "";
 
     if (filteredArticles.length === 0) {
@@ -21,7 +18,6 @@ function displayArticles(filteredArticles) {
     searchMessage.textContent = "";
 
     filteredArticles.forEach(function(article) {
-
         const row = document.createElement("tr");
 
         const titleCell = document.createElement("td");
@@ -44,29 +40,17 @@ function displayArticles(filteredArticles) {
         });
 
         actionCell.appendChild(detailButton);
-
-        row.appendChild(titleCell);
-        row.appendChild(categoryCell);
-        row.appendChild(statusCell);
-        row.appendChild(actionCell);
-
+        row.append(titleCell, categoryCell, statusCell, actionCell);
         articleList.appendChild(row);
     });
 }
 
-
-// جست‌وجو و فیلتر مقاله‌ها
 function searchArticles() {
-
-    const articles =
-        JSON.parse(localStorage.getItem("articles")) || [];
-
     const searchText = searchInput.value.trim().toLowerCase();
     const selectedCategory = categoryFilter.value;
     const selectedStatus = statusFilter.value;
 
     const filteredArticles = articles.filter(function(article) {
-
         const matchesTitle =
             (article.title || "").toLowerCase().includes(searchText);
 
@@ -84,6 +68,29 @@ function searchArticles() {
     displayArticles(filteredArticles);
 }
 
+async function loadArticles() {
+    try {
+        searchMessage.textContent = "در حال دریافت مقالات...";
 
-// نمایش همه مقاله‌ها هنگام ورود به صفحه
-searchArticles();
+        const response = await fetch("/api/articles/list/");
+
+        if (!response.ok) {
+            throw new Error("دریافت مقالات ناموفق بود.");
+        }
+
+        const data = await response.json();
+        articles = data.articles;
+
+        searchArticles();
+
+    } catch (error) {
+        searchMessage.textContent = error.message;
+    }
+}
+
+searchInput.addEventListener("input", searchArticles);
+categoryFilter.addEventListener("change", searchArticles);
+statusFilter.addEventListener("change", searchArticles);
+
+loadArticles();
+ 

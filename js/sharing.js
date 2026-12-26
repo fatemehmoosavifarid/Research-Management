@@ -1,146 +1,89 @@
-
 const shareForm = document.getElementById("shareForm");
 
-const ownerEmail = "owner@example.com";
+shareForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const articleId = 101;
+    const ownerId = 1;
+
+    const recipientEmail = document.getElementById("recipientEmail").value.trim().toLowerCase();
+    const includeSummary = document.getElementById("includeSummary").checked;
+    const includeNotes = document.getElementById("includeNotes").checked;
+    const message = document.getElementById("shareMessage");
+
+    const usersResponse = await fetch("/api/users/list/");
+    const usersData = await usersResponse.json();
+
+    const recipient = usersData.users.find(user => user.email === recipientEmail);
+
+    if (!recipient) {
+        message.textContent = "کاربری با این ایمیل پیدا نشد.";
+        return;
+    }
+
+    const permission = includeNotes ? "summary_notes" : "summary";
+
+    const response = await fetch("/api/shares/create/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            articleId: articleId,
+            ownerId: ownerId,
+            recipientId: recipient.id,
+            permission: permission
+        })
+    });
+
+    const result = await response.json();
+
+    message.textContent = result.message || result.error;
+
+    if (response.ok) {
+        shareForm.reset();
+        displayMyShares();
+    }
+});
 
 
-// نمایش اشتراک‌گذاری‌های من
-function displayMyShares() {
+async function displayMyShares() {
+    const response = await fetch("/api/shares/list/");
+    const data = await response.json();
 
     const mySharesList = document.getElementById("mySharesList");
     const mySharesMessage = document.getElementById("mySharesMessage");
 
-    const shares = JSON.parse(localStorage.getItem("shares")) || [];
-
     mySharesList.innerHTML = "";
 
-    if (shares.length === 0) {
+    const myShares = data.shares.filter(share => share.ownerId === 1);
+
+    if (myShares.length === 0) {
         mySharesMessage.textContent = "هنوز مقاله‌ای به اشتراک نگذاشته‌اید.";
         return;
     }
 
     mySharesMessage.textContent = "";
 
-    shares.forEach((share, index) => {
-
+    myShares.forEach(share => {
         const row = document.createElement("tr");
 
         const titleCell = document.createElement("td");
-        titleCell.textContent = share.articleTitle;
+        titleCell.textContent = "مقاله شماره " + share.articleId;
 
-        const emailCell = document.createElement("td");
-        emailCell.textContent = share.recipientEmail;
+        const recipientCell = document.createElement("td");
+        recipientCell.textContent = share.recipientId;
 
         const dateCell = document.createElement("td");
-        dateCell.textContent = share.date;
+        dateCell.textContent = "-";
 
         const actionCell = document.createElement("td");
+        actionCell.textContent = "ثبت شده";
 
-        const cancelButton = document.createElement("button");
-        cancelButton.textContent = "لغو اشتراک‌گذاری";
-
-        cancelButton.addEventListener("click", function() {
-            cancelShare(index);
-        });
-
-        actionCell.appendChild(cancelButton);
-
-        row.appendChild(titleCell);
-        row.appendChild(emailCell);
-        row.appendChild(dateCell);
-        row.appendChild(actionCell);
-
+        row.append(titleCell, recipientCell, dateCell, actionCell);
         mySharesList.appendChild(row);
     });
 }
 
 
-// لغو اشتراک‌گذاری
-function cancelShare(index) {
-
-    const confirmCancel = confirm(
-        "آیا از لغو اشتراک‌گذاری این مقاله مطمئن هستید؟"
-    );
-
-    if (!confirmCancel) return;
-
-    let shares = JSON.parse(localStorage.getItem("shares")) || [];
-
-    shares.splice(index, 1);
-
-    localStorage.setItem("shares", JSON.stringify(shares));
-
-    displayMyShares();
-
-    alert("اشتراک‌گذاری با موفقیت لغو شد.");
-}
-
-
-// ثبت اشتراک‌گذاری جدید
-shareForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const articleTitle =
-        document.getElementById("articleTitle").value.trim();
-
-    const recipientEmail =
-        document.getElementById("recipientEmail").value.trim().toLowerCase();
-
-    const includeSummary =
-        document.getElementById("includeSummary").checked;
-
-    const includeNotes =
-        document.getElementById("includeNotes").checked;
-
-    const message = document.getElementById("shareMessage");
-
-    if (recipientEmail === ownerEmail) {
-        message.textContent =
-            "امکان اشتراک‌گذاری مقاله با خودتان وجود ندارد.";
-        return;
-    }
-
-    let shares = JSON.parse(localStorage.getItem("shares")) || [];
-
-    const alreadyShared = shares.some(function(share) {
-        return share.articleTitle === articleTitle &&
-               share.recipientEmail === recipientEmail;
-    });
-
-    if (alreadyShared) {
-        message.textContent =
-            "این مقاله قبلاً با این شخص به اشتراک گذاشته شده است.";
-        return;
-    }
-
-    const summary = includeSummary
-        ? localStorage.getItem("articleSummary") || ""
-        : "";
-
-    const notes = includeNotes
-        ? localStorage.getItem("articleNotes") || ""
-        : "";
-
-    const newShare = {
-        articleTitle: articleTitle,
-        recipientEmail: recipientEmail,
-        summary: summary,
-        notes: notes,
-        date: new Date().toLocaleDateString("fa-IR")
-    };
-
-    shares.push(newShare);
-
-    localStorage.setItem("shares", JSON.stringify(shares));
-
-    message.textContent = "مقاله با موفقیت به اشتراک گذاشته شد.";
-
-    shareForm.reset();
-
-    displayMyShares();
-});
-
-
-// نمایش اولیه هنگام باز شدن صفحه
 displayMyShares();

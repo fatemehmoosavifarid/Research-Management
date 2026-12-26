@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "fullName": "علیرضا رضایی",
+        "email": "ali@example.com",
+        "role": "researcher",
+        "status": "مسدود"
+    },
+    {
+        "id": 2,
+        "fullName": "محمد محمدی",
+        "email": "sara@example.com",
+        "role": "researcher",
+        "status": "فعال"
+    },
+    {
+        "id": 3,
+        "fullName": "مدیر سامانه",
+        "email": "admin@example.com",
+        "role": "admin",
+        "status": "فعال"
+    }
+]
